@@ -1,34 +1,37 @@
-from movie_manager import MovieManager
-import sys
 import os
+import sys
+
+from movie_manager import MovieManager
+
 
 def main():
     """Основная функция для обработки файлов с командами"""
     manager = MovieManager()
-    
+
     if len(sys.argv) > 1:
         # Если указан файл в аргументах командной строки
         filename = sys.argv[1]
         manager.process_commands_from_file(filename)
     else:
         # Если файл не указан, используем тестовые файлы
-        test_files = ['test_commands.txt', 'test_animation.txt']
-        
+        test_files = ["test_commands.txt", "test_animation.txt"]
+
         for test_file in test_files:
             if os.path.exists(test_file):
-                print(f"\n{'='*60}")
+                print(f"\n{'=' * 60}")
                 print(f"ОБРАБОТКА ФАЙЛА: {test_file}")
-                print(f"{'='*60}")
+                print(f"{'=' * 60}")
                 manager.process_commands_from_file(test_file)
             else:
                 print(f"Файл {test_file} не найден, создаем пример...")
                 create_example_file(test_file)
-                
+
         # Если нет тестовых файлов, создаем пример и работаем с ним
         if not any(os.path.exists(f) for f in test_files):
             example_file = "example_commands.txt"
             create_example_file(example_file)
             manager.process_commands_from_file(example_file)
+
 
 def create_example_file(filename: str):
     """Создает пример файла с командами"""
@@ -75,10 +78,11 @@ ADD series:Друзья:Дэвид Крейн:236
 REM episodes>100
 PRINT
 """
-    
-    with open(filename, 'w', encoding='utf-8') as f:
+
+    with open(filename, "w", encoding="utf-8") as f:
         f.write(content)
     print(f"Создан пример файла: {filename}")
+
 
 if __name__ == "__main__":
     main()
