@@ -1,8 +1,7 @@
 """Фабрика для создания объектов фильмов"""
 from typing import List
 from movie_classes import Movie, FeatureFilm, Cartoon, Series
-from utils.constants import MovieType
-
+from utils.constants import MovieType, AnimationType
 
 class MovieFactory:
     """Фабрика для создания объектов фильмов"""
@@ -28,6 +27,7 @@ class MovieFactory:
         movie_type = parts[0].lower()
         title = parts[1]
         
+        # Используем константы вместо строк
         if movie_type == MovieType.FEATURE:
             return MovieFactory._create_feature(title, parts)
         elif movie_type == MovieType.CARTOON:
