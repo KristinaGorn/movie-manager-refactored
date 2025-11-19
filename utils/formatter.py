@@ -110,5 +110,5 @@ class OutputFormatter:
     @staticmethod
     def format_command_execution(line_num: int, command: str) -> str:
         """Форматирует информацию о выполнении команды"""
-        return f"[Строка {line_num}] 🚀 {command}"*
+        return f"[Строка {line_num}] 🚀 {command}"
     
