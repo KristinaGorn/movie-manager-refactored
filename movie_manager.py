@@ -1,20 +1,25 @@
 from typing import List
-from movie_classes import Movie, FeatureFilm, Cartoon, Series
+from movie_classes import Movie
+# Добавляем импорт MovieFactory
+from utils.movie_factory import MovieFactory
 
 class MovieManager:
     def __init__(self):
         self.movies: List[Movie] = []
+        # Используем фабрику вместо прямого создания
+        self.factory = MovieFactory()
     
     def add_movie(self, data: str) -> None:
         """Добавляет фильм в коллекцию"""
         try:
-            movie = self._parse_movie_data(data)
-            if movie:
-                self.movies.append(movie)
-                print(f"Добавлен: {movie}")
+            # Используем фабрику для создания фильма
+            movie = self.factory.create_movie(data)
+            self.movies.append(movie)
+            print(f"Добавлен: {movie}")
         except Exception as e:
             print(f"Ошибка при добавлении фильма: {e}")
     
+    # Остальные методы остаются без изменений...
     def remove_movies(self, condition: str) -> None:
         """Удаляет фильмы по условию"""
         initial_count = len(self.movies)
@@ -34,43 +39,6 @@ class MovieManager:
         for i, movie in enumerate(self.movies, 1):
             print(f"{i}. {movie}")
         print("="*50)
-    
-    def _parse_movie_data(self, data: str) -> Movie:
-        """
-        Парсит строку с данными фильма
-        Форматы:
-        - feature:название:режиссер
-        - cartoon:название:тип_анимации
-        - series:название:режиссер:количество_серий
-        """
-        parts = data.split(':')
-        if len(parts) < 2:
-            raise ValueError("Неверный формат данных. Используйте: тип:название:параметры")
-        
-        movie_type = parts[0].lower()
-        title = parts[1]
-        
-        if movie_type == "feature":
-            if len(parts) < 3:
-                raise ValueError("Для игрового фильма укажите: feature:название:режиссер")
-            return FeatureFilm(title, parts[2])
-        
-        elif movie_type == "cartoon":
-            if len(parts) < 3:
-                raise ValueError("Для мультфильма укажите: cartoon:название:тип_анимации")
-            return Cartoon(title, parts[2])
-        
-        elif movie_type == "series":
-            if len(parts) < 4:
-                raise ValueError("Для сериала укажите: series:название:режиссер:количество_серий")
-            try:
-                episodes = int(parts[3])
-                return Series(title, parts[2], episodes)
-            except ValueError:
-                raise ValueError("Количество серий должно быть числом")
-        
-        else:
-            raise ValueError(f"Неизвестный тип фильма: {movie_type}. Допустимые: feature, cartoon, series")
     
     def process_commands_from_file(self, filename: str) -> None:
         """Обрабатывает команды из файла"""
