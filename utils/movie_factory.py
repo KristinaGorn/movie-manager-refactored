@@ -1,7 +1,13 @@
-"""Фабрика для создания объектов фильмов"""
+"""
+Модуль фабрики для создания объектов фильмов.
+
+Содержит класс MovieFactory для создания объектов
+FeatureFilm, Cartoon, Series из строковых данных.
+"""
 from typing import List
 from movie_classes import Movie, FeatureFilm, Cartoon, Series
-from utils.constants import MovieType, AnimationType
+from utils.constants import MovieType
+
 
 class MovieFactory:
     """Фабрика для создания объектов фильмов"""
@@ -27,7 +33,6 @@ class MovieFactory:
         movie_type = parts[0].lower()
         title = parts[1]
         
-        # Используем константы вместо строк
         if movie_type == MovieType.FEATURE:
             return MovieFactory._create_feature(title, parts)
         elif movie_type == MovieType.CARTOON:

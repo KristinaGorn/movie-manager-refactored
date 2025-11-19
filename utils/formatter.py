@@ -1,4 +1,9 @@
-"""Модуль для форматирования вывода информации о фильмах"""
+"""
+Модуль форматирования вывода информации о фильмах.
+
+Содержит класс OutputFormatter для красивого
+отображения коллекции фильмов и результатов операций.
+"""
 from typing import List
 from movie_classes import Movie
 from utils.constants import AnimationType
@@ -27,14 +32,12 @@ class OutputFormatter:
         lines.append("🎬" + "="*58 + "🎬")
         
         for i, movie in enumerate(movies, 1):
-            # Добавляем эмодзи в зависимости от типа фильма
             emoji = OutputFormatter._get_movie_emoji(movie)
             lines.append(f"{emoji} {i:2d}. {movie}")
         
         lines.append("🎬" + "="*58 + "🎬")
         lines.append(f"📊 Всего фильмов: {len(movies)}")
         
-        # Добавляем статистику по типам фильмов
         stats = OutputFormatter._get_movie_stats(movies)
         if stats:
             lines.append(f"📈 Статистика: {stats}")
@@ -47,13 +50,13 @@ class OutputFormatter:
         from movie_classes import FeatureFilm, Cartoon, Series
         
         if isinstance(movie, FeatureFilm):
-            return "🎭"  # Игровой фильм
+            return "🎭"
         elif isinstance(movie, Cartoon):
-            return "🐰"  # Мультфильм
+            return "🐰"
         elif isinstance(movie, Series):
-            return "📺"  # Сериал
+            return "📺"
         else:
-            return "🎬"  # По умолчанию
+            return "🎬"
     
     @staticmethod
     def _get_movie_stats(movies: List[Movie]) -> str:
@@ -111,4 +114,3 @@ class OutputFormatter:
     def format_command_execution(line_num: int, command: str) -> str:
         """Форматирует информацию о выполнении команды"""
         return f"[Строка {line_num}] 🚀 {command}"
-    
